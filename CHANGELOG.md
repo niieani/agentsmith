@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/niieani/agentsmith/compare/v1.0.1...v1.0.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **release:** use symbol macOS minimum in Homebrew cask ([c48c612](https://github.com/niieani/agentsmith/commit/c48c612d45c0371bdc829e28e13f8fadffdbfc25))
+
 ## [1.0.1](https://github.com/niieani/agentsmith/compare/v1.0.0...v1.0.1) (2026-11-27)
 
 

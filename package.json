@@ -1,6 +1,6 @@
 {
   "name": "asmith",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Compose agent instructions and skills into native, scope-aware artifacts for Codex and Claude Code",
   "keywords": [
     "agents",
