@@ -418,7 +418,7 @@ For one scope and one selected harness, enabled skill Source IDs are the stable 
 
 Selections resolving to the same canonical Source ID are idempotent. A qualified exclusion matches one owner; an unqualified exclusion matches either owner with the same logical name. Exclusion affects only skills introduced by that scope; it cannot hide inherited skills.
 
-Every skill source is a directory containing `SKILL.md`. All Markdown files pass through include and slot rendering. Non-Markdown files copy unchanged, including executable mode. A common skill source is rendered once per placement root (section 7.1), with harness-specific pack snippets only where one harness alone reads that root.
+Every skill source is a directory containing `SKILL.md`. All Markdown files pass through include and slot rendering. Non-Markdown files copy unchanged, including executable mode. `README.md` and `PROVENANCE.md` directly beside `SKILL.md` are maintainer metadata: they are not rendered or checked, do not count toward `skill_markdown_bytes`, and are not emitted, so a skill must not link to them. The names match only at the top of the skill directory; files of those names in subdirectories are ordinary skill content. A common skill source is rendered once per placement root (section 7.1), with harness-specific pack snippets only where one harness alone reads that root.
 
 The public Skill Name is parsed from `SKILL.md` YAML front matter. Only the Agent Skills metadata is parsed; snippets and partials do not use front matter. The `name` and `description` fields are required, and `name` must equal the source directory basename.
 

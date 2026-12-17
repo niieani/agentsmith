@@ -57,6 +57,8 @@ All Markdown files are scanned, including Git-ignored `*.local.md`. This makes i
 
 A project can mirror `templates/`, `packs`, `skills`, and `partials` beneath `.config/agentsmith/`. Unqualified singular sources prefer these project-owned directories; unqualified packs compose matching Source Repository and project directories. Use `project:` only to require the project-owned source. There are no project profiles because project behavior is declared directly in `.config/agentsmith/config.toml`.
 
+A skill directory may keep maintainer notes in `README.md` or `PROVENANCE.md` beside `SKILL.md`. agentsmith does not render, check, emit, or count them toward `skill_markdown_bytes`, so don't link to them from the skill. Every other file in the skill directory is emitted.
+
 A pack directory is complete without `pack.toml`. Add that manifest only when the pack should enable skills; the manifest accepts only an optional `skills` list.
 
 ## Ordering

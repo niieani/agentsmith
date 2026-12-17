@@ -260,6 +260,32 @@ describe("generation planning", () => {
     expect(plan.diagnostics.some((item) => item.code === "skill-contribution-inactive" && item.path?.endsWith("10-unused.md"))).toBeTrue();
   });
 
+  test("skips maintainer metadata in a skill source but emits its other Markdown", async () => {
+    const setup = await fixture();
+    const skillDir = join(setup.source, "skills", setup.skill);
+    const notes = `# Maintainer notes\n\nUpstream example: <!-- agentsmith:include missing/partial.md --> and <!-- agentsmith:required-slot nowhere -->\n${"x".repeat(8192)}\n`;
+    await put(join(skillDir, "README.md"), notes);
+    await put(join(skillDir, "PROVENANCE.md"), notes);
+    await put(join(skillDir, "SMELLS.md"), "# Smells\n");
+    await put(join(skillDir, "references", "README.md"), "# Reference index\n");
+    await put(join(setup.source, "agentsmith.toml"), "[budgets]\nskill_markdown_bytes = 4096\n");
+    const plan = await buildGlobalPlan(setup.machine);
+    expect(plan.diagnostics.filter((item) => item.severity === "error")).toEqual([]);
+    expect(plan.diagnostics.some((item) => item.code === "skill-markdown-budget")).toBeFalse();
+    const emitted = plan.writes
+      .filter((write) => write.destination.includes(`/.agents/skills/${setup.skill}/`))
+      .map((write) => write.destination.slice(write.destination.indexOf(`/${setup.skill}/`) + setup.skill.length + 2))
+      .sort();
+    expect(emitted).toEqual(["SKILL.md", "SMELLS.md", "references/README.md"]);
+    const explained = (plan.explanation as { artifacts: Array<{ kind: string; destination: string; markdownBytes?: number }> }).artifacts.find(
+      (item) => item.kind === "skill" && item.destination.includes("/.agents/skills/"),
+    );
+    const bytes = plan.writes
+      .filter((write) => write.destination.includes(`/.agents/skills/${setup.skill}/`))
+      .reduce((sum, write) => sum + write.content.byteLength, 0);
+    expect(explained?.markdownBytes).toBe(bytes);
+  });
+
   test("rejects skill-name-coupled pack contribution directories", async () => {
     const setup = await fixture();
     await put(join(setup.source, "packs", "base", "skills", setup.skill, "detail", "10-coupled.md"), "Coupled.\n");

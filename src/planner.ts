@@ -54,6 +54,12 @@ import {
 
 const encoder = new TextEncoder();
 
+/**
+ * Maintainer metadata a skill source may keep beside `SKILL.md`: never rendered, linted, counted toward the skill
+ * budget, or emitted. Matched only at the top of the skill directory, so references below it keep any name.
+ */
+export const SKILL_MAINTAINER_FILES: readonly string[] = ["README.md", "PROVENANCE.md"];
+
 export interface BuiltPlan extends GenerationPlan {
   mode: "global" | "project";
   sourceRoot?: string;
@@ -860,7 +866,7 @@ async function planSkills(context: PlannerContext, scope: ScopeInput, packs: Loa
       placements: context.skillPlacements.length,
       slotTargets: context.slotTargets.length,
     };
-    const files = await walkFiles(skillDir);
+    const files = (await walkFiles(skillDir)).filter((file) => !SKILL_MAINTAINER_FILES.includes(file.relativePath));
     const markdownFiles = files.filter((file) => file.relativePath.endsWith(".md"));
     const slotsByFile = new Map<string, Set<string>>();
     const ownersBySlot = new Map<string, string[]>();
